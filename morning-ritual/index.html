@@ -82,6 +82,26 @@
 
   .hero-card {
     background: linear-gradient(135deg, var(--surface) 0%, var(--bg-accent) 100%);
+    display: grid;
+    gap: 18px;
+    align-items: center;
+  }
+
+  @media (min-width: 780px) {
+    .hero-card { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
+  }
+
+  .hero-body { min-width: 0; }
+  .hero-figure { margin: 0; order: -1; }
+  @media (min-width: 780px) { .hero-figure { order: 0; } }
+
+  .hero-banner {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
   }
 
   .hero-top {
@@ -294,26 +314,31 @@
 <main class="app">
 
   <section class="card hero-card">
-    <div class="hero-top">
-      <div>
-        <span class="date-pill" id="todayLabel">오늘의 아침</span>
-        <span class="streak-badge" id="streakBadge">☀️ 연속 0일째</span>
+    <div class="hero-body">
+      <div class="hero-top">
+        <div>
+          <span class="date-pill" id="todayLabel">오늘의 아침</span>
+          <span class="streak-badge" id="streakBadge">☀️ 연속 0일째</span>
+        </div>
+        <svg class="sun-deco" viewBox="0 0 80 80" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="18" fill="#E5902D" fill-opacity="0.9"/>
+          <circle cx="40" cy="40" r="27" stroke="#E5902D" stroke-opacity="0.28" stroke-width="3" stroke-dasharray="5 6"/>
+          <path d="M40 6V14M40 66V74M6 40H14M66 40H74M16 16L22 22M58 58L64 64M64 16L58 22M22 58L16 64" stroke="#E5902D" stroke-width="3" stroke-linecap="round"/>
+        </svg>
       </div>
-      <svg class="sun-deco" viewBox="0 0 80 80" fill="none" aria-hidden="true">
-        <circle cx="40" cy="40" r="18" fill="#E5902D" fill-opacity="0.9"/>
-        <circle cx="40" cy="40" r="27" stroke="#E5902D" stroke-opacity="0.28" stroke-width="3" stroke-dasharray="5 6"/>
-        <path d="M40 6V14M40 66V74M6 40H14M66 40H74M16 16L22 22M58 58L64 64M64 16L58 22M22 58L16 64" stroke="#E5902D" stroke-width="3" stroke-linecap="round"/>
-      </svg>
+      <h1 class="hero-title" id="greetingTitle">잘 잤어요? 오늘도 내가 곁에 있어요</h1>
+      <p class="hero-sub">혼자 시작하는 아침이라도 외롭지 않게, 노래 틀고 천천히 몸을 깨워 봐요.</p>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span class="progress-text" id="progressText">0 / 4</span>
+      </div>
+      <div class="complete-banner" id="completeBanner">
+        ☀️ 오늘 아침 의식을 다 마쳤어요! 혼자서도 이렇게 멋지게 하루를 여는 당신이 참 자랑스러워요. 오늘도 든든한 하루 보내세요!
+      </div>
     </div>
-    <h1 class="hero-title" id="greetingTitle">잘 잤어요? 오늘도 내가 곁에 있어요</h1>
-    <p class="hero-sub">혼자 시작하는 아침이라도 외롭지 않게, 노래 틀고 천천히 몸을 깨워 봐요.</p>
-    <div class="progress-wrap">
-      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-      <span class="progress-text" id="progressText">0 / 4</span>
-    </div>
-    <div class="complete-banner" id="completeBanner">
-      ☀️ 오늘 아침 의식을 다 마쳤어요! 혼자서도 이렇게 멋지게 하루를 여는 당신이 참 자랑스러워요. 오늘도 든든한 하루 보내세요!
-    </div>
+    <figure class="hero-figure">
+      <img class="hero-banner" src="hero-banner.jpg" width="1000" height="1000" alt="새벽 창가에서 기지개를 켜고 커피 향을 맞는 아침 풍경 일러스트">
+    </figure>
   </section>
 
   <section class="card">
