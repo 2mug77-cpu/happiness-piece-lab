@@ -1,6 +1,8 @@
-# ☀️ 혼자여도 든든한 아침 의식
+# 🧩 아침 한 조각 · Morning Piece
 
-행복조각연구소 × soso happiness의 아침 의식 웹앱입니다. 설치나 회원가입 없이 링크만 열면 바로 쓸 수 있습니다.
+**작은 습관이 만드는 행복한 하루.**
+
+행복조각연구소의 아침 루틴 웹앱입니다. 매일 아침 나에게 선물하는 작은 시간 — 설치나 회원가입 없이 링크만 열면 바로 쓸 수 있습니다.
 
 ## 쓰는 법
 
@@ -24,6 +26,7 @@
 | `manifest.json` | 홈 화면에 추가할 때 쓰는 웹 앱 설정(PWA) |
 | `apple-touch-icon.png` | iOS 홈 화면 아이콘 (180×180) |
 | `icon-192.png` / `icon-512.png` | 안드로이드·PWA 아이콘 (192×192 / 512×512) |
+| `hero-banner.jpg` | 첫 화면 일러스트 |
 | `wakeup-song.mp3` | 기상송 〈창틈의 햇살〉 |
 | `i-am-happy.mp3` | soso happiness 〈I am happy〉 |
 

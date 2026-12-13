@@ -1,7 +1,7 @@
 {
-  "name": "혼자여도 든든한 아침 의식",
-  "short_name": "아침 의식",
-  "description": "행복조각연구소 × soso happiness의 아침 의식 웹앱. 기상송과 4단계 아침 의식으로 하루를 시작합니다.",
+  "name": "아침 한 조각 · Morning Piece",
+  "short_name": "아침 한 조각",
+  "description": "작은 습관이 만드는 행복한 하루. 행복조각연구소의 아침 루틴 앱으로 기상송과 4단계 아침 의식을 시작합니다.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
