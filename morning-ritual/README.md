@@ -21,6 +21,9 @@
 | 파일 | 설명 |
 | --- | --- |
 | `index.html` | 앱 전체 (CSS·JS 포함, 외부 라이브러리 없음) |
+| `manifest.json` | 홈 화면에 추가할 때 쓰는 웹 앱 설정(PWA) |
+| `apple-touch-icon.png` | iOS 홈 화면 아이콘 (180×180) |
+| `icon-192.png` / `icon-512.png` | 안드로이드·PWA 아이콘 (192×192 / 512×512) |
 | `wakeup-song.mp3` | 기상송 〈창틈의 햇살〉 |
 | `i-am-happy.mp3` | soso happiness 〈I am happy〉 |
 
