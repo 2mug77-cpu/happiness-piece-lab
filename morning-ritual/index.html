@@ -1117,6 +1117,42 @@
     margin-top: 12px;
   }
 
+  .share-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 14px;
+    cursor: pointer;
+  }
+
+  .copy-fallback {
+    display: none;
+    margin-top: 8px;
+    min-height: 120px;
+  }
+
+  .copy-fallback.show {
+    display: block;
+  }
+
+  .brand-foot {
+    grid-column: 1 / -1;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 2px 0 0;
+  }
+
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
@@ -1316,6 +1352,10 @@
     </div>
 
     <a class="chat-link" href="prompt:아침 의식 앱에서 오늘 기상과 루틴 이야기를 나누고 싶어요.">💬 오늘 아침 기분 피클에게 말하기</a>
+
+    <button type="button" class="share-btn" id="copyBtn">📋 오늘 아침 의식 인증 문구 복사하기</button>
+    <div class="save-hint" id="copyHint" style="text-align:center;"></div>
+    <textarea class="note-area copy-fallback" id="copyFallback" readonly aria-label="복사할 인증 문구"></textarea>
   </section>
 
   <!-- 7. 21일 챌린지 도장판 & 연속 달성 기록 -->
@@ -1365,6 +1405,8 @@
       <div class="stamp-grid" id="stampGrid"></div>
     </div>
   </section>
+
+  <p class="brand-foot">행복조각연구소 · soso happiness 모닝 케어</p>
 
 </main>
 
@@ -2134,6 +2176,49 @@
   alarmInput.addEventListener('change', () => {
     localStorage.setItem(alarmKey, alarmInput.value);
     alarmNote.textContent = `내일 ${alarmInput.value}에 여기서 기다리고 있을게요`;
+  });
+
+  // ---------- 오늘 아침 인증 문구 복사 ----------
+  const copyBtn = document.getElementById('copyBtn');
+  const copyHint = document.getElementById('copyHint');
+  const copyFallback = document.getElementById('copyFallback');
+  const moodLabels = { fresh: '😊 상쾌해요', sleepy: '😴 아직 졸려요', heavy: '☁️ 조금 쓸쓸해요', stiff: '🧣 몸이 찌뿌둥해요' };
+
+  function certificationText() {
+    const mood = localStorage.getItem(moodStorageKey);
+    const moodText = mood ? (moodLabels[mood] || '☀️ 시작 전') : '☀️ 시작 전';
+    const st = challengeState();
+    const streak = currentStreak();
+    const myNote = noteInput.value.trim();
+    return [
+      `☀️ ${now.getMonth() + 1}월 ${now.getDate()}일 아침 의식 인증!`,
+      `• 오늘 기분: ${moodText}`,
+      `• 모닝 기상송: ${songs[currentSongKey].title}`,
+      `• 오늘의 긍정확언: "${affirmations[qIdx].text}"`,
+      myNote ? `• 나의 한 줄: ${myNote}` : '',
+      `• 🏆 21일 챌린지 ${st.filled}/21일 · 연속 ${streak}일째`,
+      '— 아침 한 조각 · 행복조각연구소'
+    ].filter(Boolean).join('\n');
+  }
+
+  copyBtn.addEventListener('click', () => {
+    const msg = certificationText();
+    const onDone = () => {
+      copyFallback.classList.remove('show');
+      copyHint.textContent = '인증 문구가 복사됐어요! 카톡이나 오픈채팅방에 붙여넣기 하세요 ✓';
+    };
+    const onFallback = () => {
+      copyFallback.value = msg;
+      copyFallback.classList.add('show');
+      copyHint.textContent = '자동 복사가 안 되는 화면이에요. 아래 내용을 길게 눌러 복사해 주세요.';
+      copyFallback.focus();
+      copyFallback.select();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg).then(onDone).catch(onFallback);
+    } else {
+      onFallback();
+    }
   });
 
   // ---------- 21일 챌린지 & 연속 기록 ----------
