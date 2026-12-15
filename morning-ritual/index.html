@@ -1153,6 +1153,25 @@
     margin: 2px 0 0;
   }
 
+  @media (max-width: 560px) {
+    .challenge-foot {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .challenge-foot .secondary-btn {
+      width: 100%;
+    }
+    .alarm-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .card-actions .save-btn {
+      flex: 1 1 100%;
+    }
+  }
+
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(6px); }
     to { opacity: 1; transform: translateY(0); }
