@@ -1235,7 +1235,7 @@
     </div>
 
     <div class="card-actions">
-      <button type="button" class="primary-btn save-btn" id="saveCardBtn">🖼 이미지 카드 저장 · 공유</button>
+      <a class="primary-btn save-btn" id="saveCardBtn" href="#" role="button" download="아침한조각_긍정확언.png">🖼 이미지 카드 저장 · 공유</a>
       <button type="button" class="secondary-btn" id="cardThemeBtn">🎨 배경 바꾸기</button>
     </div>
     <p class="card-hint" id="cardHint">카드를 이미지로 저장하거나, 공유 창에서 인스타그램·카카오톡으로 보낼 수 있어요.</p>
@@ -1937,6 +1937,7 @@
       chipsContainer.appendChild(btn);
     });
     quoteTextEl.textContent = affirmations[qIdx].text;
+    cardStale = true;
     drawShareCard();
   }
 
@@ -2125,20 +2126,21 @@
     return cardCanvas.toDataURL('image/png');
   }
 
-  saveCardBtn.addEventListener('click', () => {
+  let cardStale = true;
+
+  saveCardBtn.addEventListener('click', (e) => {
+    if (!cardStale) return;   // 이미 만들어진 카드: 브라우저가 저장·공유를 이어서 처리
+    e.preventDefault();
     try {
       const dataUrl = makeCardImage();
-      const link = document.createElement('a');
-      link.href = dataUrl;
-      link.setAttribute('download', cardFileName());
-      link.rel = 'noopener';
-      link.style.position = 'fixed';
-      link.style.left = '-9999px';
-      document.body.appendChild(link);
-      link.click();
-      setTimeout(() => { if (link.parentNode) link.parentNode.removeChild(link); }, 1500);
+      saveCardBtn.href = dataUrl;
+      saveCardBtn.setAttribute('download', cardFileName());
+      cardStale = false;
       cardHint.textContent = '카드가 준비됐어요. 공유 창에서 저장하거나 인스타그램·카카오톡으로 보내 보세요.';
-    } catch (e) {
+      if (saveCardBtn.click) {
+        saveCardBtn.click();
+      }
+    } catch (err) {
       cardHint.textContent = '카드를 만들지 못했어요. 잠시 후 다시 눌러 주세요.';
     }
   });
@@ -2146,6 +2148,7 @@
   cardThemeBtn.addEventListener('click', () => {
     cardThemeIdx = (cardThemeIdx + 1) % cardThemes.length;
     cardThemeBtn.textContent = cardThemeIdx === 0 ? '🎨 배경 바꾸기' : '🎨 크림 배경으로';
+    cardStale = true;
     drawShareCard();
   });
 
