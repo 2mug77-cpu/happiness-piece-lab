@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>아침 한 조각 | 행복한 하루의 시작</title>
+<meta name="apple-mobile-web-app-title" content="아침 한 조각">
+<meta name="application-name" content="아침 한 조각">
+<meta name="description" content="아침 한 조각 · 작은 습관이 만드는 행복한 하루. 매일 아침 나에게 선물하는 작은 시간, 행복조각연구소의 아침 루틴 앱.">
 <style>
   :root {
     --bg: #FAF5EC;
@@ -40,7 +43,10 @@
     }
   }
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
 
   html, body {
     margin: 0;
@@ -68,7 +74,9 @@
       align-items: start;
       gap: 20px;
     }
-    .hero-card { grid-column: 1 / -1; }
+    .hero-card {
+      grid-column: 1 / -1;
+    }
   }
 
   .card {
@@ -82,18 +90,33 @@
 
   .hero-card {
     background: linear-gradient(135deg, var(--surface) 0%, var(--bg-accent) 100%);
+    position: relative;
+    overflow: hidden;
     display: grid;
     gap: 18px;
     align-items: center;
   }
 
   @media (min-width: 780px) {
-    .hero-card { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
+    .hero-card {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    }
   }
 
-  .hero-body { min-width: 0; }
-  .hero-figure { margin: 0; order: -1; }
-  @media (min-width: 780px) { .hero-figure { order: 0; } }
+  .hero-body {
+    min-width: 0;
+  }
+
+  .hero-figure {
+    margin: 0;
+    order: -1;
+  }
+
+  @media (min-width: 780px) {
+    .hero-figure {
+      order: 0;
+    }
+  }
 
   .hero-banner {
     display: block;
@@ -137,14 +160,19 @@
   }
 
   .hero-title {
-    font-size: 23px;
-    font-weight: 800;
+    font-family: 'Hahmlet', 'Nanum Myeongjo', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
     line-height: 1.35;
     margin: 14px 0 6px;
     letter-spacing: -0.02em;
   }
 
-  .hero-sub { margin: 0; font-size: 15px; color: var(--text-muted); }
+  .hero-sub {
+    margin: 0;
+    font-size: 15px;
+    color: var(--text-muted);
+  }
 
   .brand-lockup {
     display: flex;
@@ -183,157 +211,921 @@
     color: var(--text-muted);
     opacity: 0.85;
   }
-  .sun-deco { width: 64px; height: 64px; flex-shrink: 0; opacity: 0.92; }
 
-  .progress-wrap { margin-top: 16px; display: flex; align-items: center; gap: 12px; }
-  .progress-bar { flex: 1; height: 9px; background: var(--border); border-radius: 999px; overflow: hidden; }
-  .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--amber), var(--coral)); border-radius: 999px; transition: width 0.35s ease; }
-  .progress-text { font-size: 13px; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
-
-  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-  .section-title { font-size: 18px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 8px; }
-  .section-tag { font-size: 12px; font-weight: 600; color: var(--text-muted); background: var(--surface-soft); padding: 4px 10px; border-radius: 999px; }
-
-  .mood-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .mood-btn {
-    appearance: none; border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text);
-    border-radius: 14px; padding: 11px 12px; font-family: inherit; font-size: 14px; font-weight: 600;
-    display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left;
+  .sun-deco {
+    width: 66px;
+    height: 66px;
+    flex-shrink: 0;
+    opacity: 0.92;
   }
-  .mood-btn.active { border-color: var(--amber); background: var(--amber-soft); }
+
+  .progress-wrap {
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-bar {
+    flex: 1;
+    height: 9px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--amber), var(--coral));
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
+
+  .progress-text {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .challenge-pill {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Hahmlet', 'Nanum Myeongjo', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--surface-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  /* Mood check-in */
+  .mood-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mood-btn {
+    appearance: none;
+    border: 1.5px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-align: left;
+  }
+
+  .mood-btn.active {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    transform: translateY(-1px);
+  }
 
   .care-reply {
-    margin-top: 12px; padding: 13px 15px; border-radius: 14px;
-    background: var(--amber-soft); border-left: 4px solid var(--amber);
-    font-size: 14px; line-height: 1.55; display: none;
+    margin-top: 12px;
+    padding: 13px 15px;
+    border-radius: 14px;
+    background: var(--amber-soft);
+    border-left: 4px solid var(--amber);
+    font-size: 14px;
+    line-height: 1.55;
+    display: none;
   }
-  .care-reply.show { display: block; }
 
-  .song-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .care-reply.show {
+    display: block;
+    animation: fadeUp 0.25s ease;
+  }
+
+  /* Song selector */
+  .song-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
   .song-tab {
-    appearance: none; border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
-    border-radius: 14px; padding: 10px 12px; font-family: inherit; text-align: left; cursor: pointer; min-width: 0;
+    appearance: none;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 0;
   }
-  .song-tab.active { border-color: var(--coral); background: var(--amber-soft); }
-  .song-tab-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .song-tab-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-  .player-box { background: var(--surface-soft); border-radius: 16px; padding: 16px; border: 1px solid var(--border); }
-  .player-top { display: flex; align-items: center; gap: 14px; }
-  .play-btn {
-    width: 54px; height: 54px; border-radius: 50%; border: none;
-    background: linear-gradient(135deg, var(--amber), var(--coral)); color: #fff;
-    font-size: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+  .song-tab.active {
+    border-color: var(--coral);
+    background: var(--amber-soft);
   }
-  .song-meta { min-width: 0; flex: 1; }
-  .song-name { font-weight: 700; font-size: 15px; margin: 0 0 2px; }
-  .song-desc { font-size: 13px; color: var(--text-muted); margin: 0; }
-  .seek-row { margin-top: 14px; display: flex; align-items: center; gap: 10px; }
-  .seek-slider { flex: 1; accent-color: var(--coral); height: 5px; cursor: pointer; }
-  .time-label { font-size: 12px; color: var(--text-muted); min-width: 78px; text-align: right; }
-  .player-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .song-tab-title {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .song-tab-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  /* Wake-up song player */
+  .player-box {
+    background: var(--surface-soft);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid var(--border);
+  }
+
+  .player-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .play-btn {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, var(--amber), var(--coral));
+    color: #fff;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: 0 6px 16px rgba(217, 107, 67, 0.32);
+    transition: transform 0.15s ease;
+  }
+
+  .play-btn:active {
+    transform: scale(0.95);
+  }
+
+  .song-meta {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .song-name {
+    font-weight: 700;
+    font-size: 15px;
+    margin: 0 0 2px;
+  }
+
+  .song-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .seek-row {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .seek-slider {
+    flex: 1;
+    accent-color: var(--coral);
+    height: 5px;
+    cursor: pointer;
+  }
+
+  .time-label {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    min-width: 78px;
+    text-align: right;
+  }
+
+  .player-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
 
   .chip-btn {
-    appearance: none; border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    border-radius: 999px; padding: 6px 12px; font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
   }
-  .chip-btn.active { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
+
+  .chip-btn.active {
+    background: var(--sage-soft);
+    border-color: var(--sage);
+    color: var(--sage);
+  }
 
   .lyrics-box {
-    margin-top: 12px; padding: 14px; border-radius: 12px; background: var(--surface);
-    border: 1px solid var(--border); font-size: 14px; line-height: 1.75;
-    white-space: pre-line; color: var(--text-muted); display: none;
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.75;
+    white-space: pre-line;
+    color: var(--text-muted);
+    display: none;
   }
-  .lyrics-box.show { display: block; }
 
-  .breath-box {
-    margin-top: 10px; padding: 14px; border-radius: 14px; background: var(--sage-soft);
-    display: flex; align-items: center; gap: 14px;
+  .lyrics-box.show {
+    display: block;
   }
+
+  /* Breath guide */
+  .breath-box {
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--sage-soft);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
   .breath-circle {
-    width: 52px; height: 52px; border-radius: 50%; background: var(--sage); color: #fff;
-    display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
     transition: transform 3.8s ease-in-out;
   }
-  .breath-circle.inhale { transform: scale(1.22); }
-  .breath-circle.exhale { transform: scale(0.88); }
-  .breath-info { flex: 1; min-width: 0; }
-  .breath-phase { font-weight: 700; font-size: 14px; margin: 0 0 2px; }
-  .breath-timer { font-size: 12px; color: var(--text-muted); }
 
-  .ritual-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
-  .ritual-item { border: 1.5px solid var(--border); border-radius: 16px; padding: 14px; background: var(--surface-soft); }
-  .ritual-item.done { border-color: var(--sage); background: var(--sage-soft); }
-  .ritual-row { display: flex; align-items: flex-start; gap: 12px; cursor: pointer; }
+  .breath-circle.inhale {
+    transform: scale(1.22);
+  }
+
+  .breath-circle.exhale {
+    transform: scale(0.88);
+  }
+
+  .breath-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .breath-phase {
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 0 2px;
+  }
+
+  .breath-timer {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  .breath-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .voice-card {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+  }
+
+  .voice-icon {
+    font-size: 19px;
+    flex-shrink: 0;
+  }
+
+  .voice-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .voice-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .voice-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* Ritual checklist */
+  .ritual-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .ritual-item {
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    background: var(--surface-soft);
+    transition: all 0.2s ease;
+  }
+
+  .ritual-item.done {
+    border-color: var(--sage);
+    background: var(--sage-soft);
+  }
+
+  .ritual-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+  }
+
   .check-circle {
-    width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--amber); background: var(--surface);
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
-    font-size: 14px; font-weight: 700; color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid var(--amber);
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    transition: all 0.2s ease;
   }
-  .ritual-item.done .check-circle { border-color: var(--sage); background: var(--sage); }
-  .ritual-body { flex: 1; min-width: 0; }
-  .ritual-name { font-weight: 700; font-size: 15px; margin: 0 0 3px; }
-  .ritual-item.done .ritual-name { text-decoration: line-through; opacity: 0.78; }
-  .ritual-tip { font-size: 13px; color: var(--text-muted); margin: 0; }
-  .ritual-praise { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--sage); display: none; }
-  .ritual-item.done .ritual-praise { display: block; }
-  .del-btn { appearance: none; border: none; background: transparent; color: var(--text-muted); font-size: 16px; cursor: pointer; padding: 2px 6px; }
 
-  .add-row { margin-top: 12px; display: flex; gap: 8px; }
+  .ritual-item.done .check-circle {
+    border-color: var(--sage);
+    background: var(--sage);
+  }
+
+  .ritual-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .ritual-name {
+    font-weight: 700;
+    font-size: 15px;
+    margin: 0 0 3px;
+  }
+
+  .ritual-item.done .ritual-name {
+    text-decoration: line-through;
+    opacity: 0.78;
+  }
+
+  .ritual-tip {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  .ritual-praise {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sage);
+    display: none;
+  }
+
+  .ritual-item.done .ritual-praise {
+    display: block;
+  }
+
+  .del-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+
+  .add-row {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+  }
+
   .text-input {
-    flex: 1; min-width: 0; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
-    border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 14px;
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: inherit;
+    font-size: 14px;
   }
+
   .primary-btn {
-    appearance: none; border: none; background: var(--coral); color: #fff;
-    border-radius: 12px; padding: 10px 15px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    appearance: none;
+    border: none;
+    background: var(--coral);
+    color: #fff;
+    border-radius: 12px;
+    padding: 10px 15px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
   }
 
-  .affirmation-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .secondary-btn {
+    appearance: none;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 10px 15px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* Today's affirmation card */
+  .affirmation-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(160deg, var(--surface) 0%, var(--bg-accent) 100%);
+  }
+
+  .aff-hero {
+    position: relative;
+    padding: 24px 18px 20px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: radial-gradient(120% 90% at 50% -10%, rgba(229, 144, 45, 0.22) 0%, rgba(229, 144, 45, 0) 62%), var(--surface-soft);
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .aff-quote {
+    font-family: 'Hahmlet', 'Nanum Myeongjo', Georgia, serif;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.68;
+    letter-spacing: -0.01em;
+    margin: 0 0 10px;
+    word-break: keep-all;
+  }
+
+  .aff-sign {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  .affirmation-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 14px 0 4px;
+  }
+
   .aff-chip {
-    appearance: none; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
-    border-radius: 999px; padding: 6px 11px; font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.18s ease;
   }
-  .aff-chip.active { background: var(--coral); border-color: var(--coral); color: #fff; }
-  .quote-card { background: var(--amber-soft); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
-  .quote-text { font-size: 16px; font-weight: 700; margin: 0; line-height: 1.5; }
 
-  .note-area {
-    width: 100%; min-height: 76px; border: 1px solid var(--border); background: var(--surface-soft);
-    color: var(--text); border-radius: 14px; padding: 12px; font-family: inherit; font-size: 14px; resize: vertical;
+  .aff-chip.active {
+    background: var(--coral);
+    border-color: var(--coral);
+    color: #fff;
   }
-  .save-hint { font-size: 12px; color: var(--sage); margin-top: 6px; min-height: 18px; }
 
-  .stamp-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
-  .stamp-cell { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 12px; padding: 8px 4px; text-align: center; }
-  .stamp-cell.today { border-color: var(--amber); }
-  .stamp-cell.stamped { background: var(--sage-soft); border-color: var(--sage); }
-  .stamp-day { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
-  .stamp-mark { font-size: 18px; line-height: 1.2; }
+  .card-preview-wrap {
+    margin-top: 14px;
+    display: flex;
+    justify-content: center;
+  }
+
+  #cardCanvas {
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: block;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .save-btn {
+    flex: 1;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+  }
+
+  .card-hint {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* 21-day challenge */
+  .challenge-card {
+    grid-column: 1 / -1;
+    background: linear-gradient(150deg, var(--surface) 0%, var(--bg-accent) 100%);
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .stat-tile {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 6px;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .stat-value {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--coral);
+  }
+
+  .stat-value small {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-left: 2px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .challenge-progress {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .challenge-progress .progress-bar {
+    height: 8px;
+  }
+
+  .challenge-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 12px;
+  }
+
+  .ch-cell {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 2px 5px;
+    text-align: center;
+    min-width: 0;
+    position: relative;
+  }
+
+  .ch-cell.stamped {
+    background: var(--sage-soft);
+    border-color: var(--sage);
+  }
+
+  .ch-cell.today {
+    border-color: var(--amber);
+    box-shadow: inset 0 0 0 1.5px var(--amber);
+  }
+
+  .ch-cell.future {
+    opacity: 0.4;
+  }
+
+  .ch-mark {
+    font-size: 15px;
+    line-height: 1.15;
+    display: block;
+  }
+
+  .ch-date {
+    font-size: 9.5px;
+    line-height: 1.3;
+    color: var(--text-muted);
+    display: block;
+  }
+
+  .ch-dayno {
+    position: absolute;
+    top: 2px;
+    left: 4px;
+    font-size: 8px;
+    font-weight: 700;
+    color: var(--text-muted);
+    opacity: 0.6;
+  }
+
+  .milestone-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .milestone {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 4px;
+    border-radius: 12px;
+    border: 1px dashed var(--border);
+    background: var(--surface-soft);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .milestone.on {
+    border-style: solid;
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    color: var(--coral);
+  }
+
+  .challenge-foot {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .challenge-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin: 0;
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .week-strip {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+  }
+
+  .week-strip-title {
+    font-size: 13px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+
+  .stamp-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .stamp-cell {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 7px 2px;
+    text-align: center;
+    min-width: 0;
+  }
+
+  .stamp-cell.today {
+    border-color: var(--amber);
+  }
+
+  .stamp-cell.stamped {
+    background: var(--sage-soft);
+    border-color: var(--sage);
+  }
+
+  .stamp-day {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+
+  .stamp-mark {
+    font-size: 17px;
+    line-height: 1.2;
+  }
 
   .alarm-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px;
-    background: var(--surface-soft); border-radius: 14px; border: 1px solid var(--border); margin-top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--surface-soft);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-top: 12px;
   }
+
   .time-input {
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    border-radius: 10px; padding: 6px 10px; font-size: 15px; font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .note-area {
+    width: 100%;
+    min-height: 76px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+  }
+
+  .save-hint {
+    font-size: 12px;
+    color: var(--sage);
+    margin-top: 6px;
+    min-height: 18px;
   }
 
   .complete-banner {
-    display: none; margin-top: 14px; padding: 14px 16px; border-radius: 16px;
+    display: none;
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 16px;
     background: linear-gradient(135deg, var(--sage) 0%, #3F634D 100%);
-    color: #fff; font-weight: 600; font-size: 14px; line-height: 1.5;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.5;
   }
-  .complete-banner.show { display: block; }
 
-  .share-btn {
-    display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
-    border: none; background: var(--coral); color: #fff; border-radius: 14px;
-    padding: 13px 16px; font-family: inherit; font-weight: 700; font-size: 14px; margin-top: 14px; cursor: pointer;
+  .complete-banner.show {
+    display: block;
+    animation: fadeUp 0.3s ease;
   }
-  .brand-foot {
-    text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 10px;
+
+  .complete-banner.gold {
+    background: linear-gradient(135deg, #E9A03A 0%, #D0653C 100%);
+  }
+
+  .complete-banner.pop {
+    animation: popIn 0.55s cubic-bezier(0.2, 1.4, 0.5, 1);
+  }
+
+  .chat-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    text-decoration: none;
+    background: var(--surface-soft);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-weight: 700;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes popIn {
+    0% { opacity: 0; transform: scale(0.94); }
+    60% { opacity: 1; transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(1); }
   }
 </style>
 <!-- 앱 아이콘 · 홈 화면 추가 설정 (PWA / iOS Web App) -->
@@ -344,14 +1136,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="아침 한 조각">
-<meta name="application-name" content="아침 한 조각">
-<meta name="description" content="아침 한 조각 · 작은 습관이 만드는 행복한 하루. 매일 아침 나에게 선물하는 작은 시간, 행복조각연구소의 아침 루틴 앱.">
 <meta name="theme-color" content="#FAF5EC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <main class="app">
 
+  <!-- 1. 다정한 모닝 헤더 -->
   <section class="card hero-card">
     <div class="hero-body">
       <div class="brand-lockup">
@@ -371,12 +1164,13 @@
         </svg>
       </div>
       <h1 class="hero-title" id="greetingTitle">잘 잤어요? 오늘도 내가 곁에 있어요</h1>
-      <p class="hero-sub">매일 아침 나에게 선물하는 작은 시간. 작은 행복의 조각들이 모여 더 나은 내일을 만듭니다.</p>
+      <p class="hero-sub" id="greetingSub">매일 아침 나에게 선물하는 작은 시간. 작은 행복의 조각들이 모여 더 나은 내일을 만듭니다.</p>
       <p class="hero-copy">노래 틀고 천천히 몸을 깨워 봐요. 1분이면 충분해요.</p>
       <div class="progress-wrap">
         <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
         <span class="progress-text" id="progressText">0 / 4</span>
       </div>
+      <button type="button" class="challenge-pill" id="heroChallengeBtn">🏆 21일 챌린지 · 1일째</button>
       <div class="complete-banner" id="completeBanner">
         ☀️ 오늘 아침 의식을 다 마쳤어요! 혼자서도 이렇게 멋지게 하루를 여는 당신이 참 자랑스러워요. 오늘도 든든한 하루 보내세요!
       </div>
@@ -386,12 +1180,38 @@
     </figure>
   </section>
 
+  <!-- 2. 오늘의 긍정확언 (이미지 카드 저장·공유) -->
+  <section class="card affirmation-card">
+    <div class="section-head">
+      <h2 class="section-title">💌 오늘의 긍정확언</h2>
+      <span class="section-tag" id="affDateTag">오늘의 한 조각</span>
+    </div>
+
+    <div class="aff-hero">
+      <p class="aff-quote" id="quoteText"></p>
+      <div class="aff-sign">— 오늘의 나에게</div>
+    </div>
+
+    <div class="affirmation-chips" id="affirmationChips"></div>
+
+    <div class="card-preview-wrap">
+      <canvas id="cardCanvas" width="1080" height="1350" aria-label="오늘의 긍정확언 이미지 카드 미리보기"></canvas>
+    </div>
+
+    <div class="card-actions">
+      <button type="button" class="primary-btn save-btn" id="saveCardBtn">🖼 이미지 카드 저장 · 공유</button>
+      <button type="button" class="secondary-btn" id="cardThemeBtn">🎨 배경 바꾸기</button>
+    </div>
+    <p class="card-hint" id="cardHint">카드를 이미지로 저장하거나, 공유 창에서 인스타그램·카카오톡으로 보낼 수 있어요.</p>
+  </section>
+
+  <!-- 3. 오늘 컨디션 안부 체크 -->
   <section class="card">
     <div class="section-head">
       <h2 class="section-title">🌤️ 지금 몸과 마음은 어때요?</h2>
       <span class="section-tag">아침 안부</span>
     </div>
-    <div class="mood-grid">
+    <div class="mood-grid" id="moodGrid">
       <button type="button" class="mood-btn" data-mood="fresh">😊 상쾌해요</button>
       <button type="button" class="mood-btn" data-mood="sleepy">😴 아직 졸려요</button>
       <button type="button" class="mood-btn" data-mood="heavy">☁️ 조금 쓸쓸해요</button>
@@ -400,12 +1220,13 @@
     <div class="care-reply" id="careReply"></div>
   </section>
 
+  <!-- 4. 모닝 기상송 플레이어 -->
   <section class="card">
     <div class="section-head">
       <h2 class="section-title">🎵 오늘의 모닝 기상송</h2>
       <span class="section-tag" id="songDurationTag">1분 41초</span>
     </div>
-    <div class="song-tabs">
+    <div class="song-tabs" id="songTabs">
       <button type="button" class="song-tab active" data-song="sunrise">
         <div class="song-tab-title">☀️ 창틈의 햇살</div>
         <div class="song-tab-sub">포근한 기상송 · 1:41</div>
@@ -419,8 +1240,8 @@
       <div class="player-top">
         <button type="button" class="play-btn" id="playBtn" aria-label="기상송 재생">▶</button>
         <div class="song-meta">
-          <p class="song-name" id="songName"></p>
-          <p class="song-desc" id="songDesc"></p>
+          <p class="song-name" id="songName">창틈의 햇살 (굿모닝 기상송)</p>
+          <p class="song-desc" id="songDesc">조용한 방 안을 따뜻하게 채워주는 아침 노래</p>
         </div>
       </div>
       <div class="seek-row">
@@ -432,10 +1253,11 @@
         <button type="button" class="chip-btn" id="lyricsBtn">📜 가사 보기</button>
       </div>
       <div class="lyrics-box" id="lyricsBox"></div>
-      <audio id="wakeAudio" preload="metadata"></audio>
+      <audio id="wakeAudio" preload="metadata" src="wakeup-song.mp3"></audio>
     </div>
   </section>
 
+  <!-- 5. 살뜰한 아침 의식 체크리스트 + 음성 가이드 -->
   <section class="card">
     <div class="section-head">
       <h2 class="section-title">🌿 오늘의 아침 의식</h2>
@@ -448,27 +1270,38 @@
         <p class="breath-phase" id="breathPhase">1분 심호흡으로 잠 깨우기</p>
         <div class="breath-timer" id="breathTimer">버튼을 누르면 4초 들숨 · 6초 날숨을 안내해요</div>
       </div>
-      <button type="button" class="chip-btn" id="breathBtn">시작</button>
     </div>
 
-    <div class="ritual-list" id="ritualList"></div>
+    <div class="breath-actions">
+      <button type="button" class="chip-btn" id="breathBtn">▶ 1분 심호흡 시작</button>
+      <button type="button" class="chip-btn" id="breathVoiceBtn">🔊 음성 가이드와 함께</button>
+    </div>
+
+    <div class="voice-card">
+      <span class="voice-icon" aria-hidden="true">🎧</span>
+      <div class="voice-body">
+        <p class="voice-title">아침 의식 음성 안내</p>
+        <p class="voice-desc" id="ritualVoiceDesc">1분 10초 · 다정한 목소리로 네 가지 의식을 하나씩 안내해요</p>
+      </div>
+      <button type="button" class="chip-btn" id="ritualVoiceBtn">듣기</button>
+    </div>
+
+    <div class="ritual-list" id="ritualList" style="margin-top: 14px;"></div>
 
     <div class="add-row">
       <input type="text" class="text-input" id="customInput" placeholder="나만의 아침 의식 추가 (예: 스트레칭 5분)">
       <button type="button" class="primary-btn" id="addCustomBtn">추가</button>
     </div>
+
+    <audio id="breathAudio" preload="metadata" src="breath-guide.mp3"></audio>
+    <audio id="ritualAudio" preload="metadata" src="ritual-guide.mp3"></audio>
   </section>
 
+  <!-- 6. 오늘 한 줄 & 내일 기상 약속 -->
   <section class="card">
     <div class="section-head">
-      <h2 class="section-title">💌 오늘의 아침 긍정확언</h2>
-      <span class="section-tag">7가지 중 선택</span>
-    </div>
-
-    <div class="affirmation-chips" id="affirmationChips"></div>
-
-    <div class="quote-card">
-      <p class="quote-text" id="quoteText"></p>
+      <h2 class="section-title">✏️ 오늘 한 줄</h2>
+      <span class="section-tag">나에게 쓰는 편지</span>
     </div>
 
     <textarea class="note-area" id="noteInput" placeholder="오늘 나에게 남기고 싶은 한 줄, 또는 오늘 꼭 하고 싶은 작은 일 하나를 적어 보세요."></textarea>
@@ -477,19 +1310,60 @@
     <div class="alarm-row">
       <div>
         <div style="font-weight:700; font-size:14px;">⏰ 내일 기상 약속 시간</div>
-        <div style="font-size:12px; color:var(--text-muted);" id="alarmNote">휴대폰 알람이 울리면 바로 이 페이지를 켜세요</div>
+        <div style="font-size:12px; color:var(--text-muted);" id="alarmNote">휴대폰 알람이 울리면 바로 이 앱을 켜세요</div>
       </div>
       <input type="time" class="time-input" id="alarmTime" value="07:00">
     </div>
 
-    <div style="margin-top: 16px;">
-      <div style="font-weight:700; font-size:14px;">🗓️ 최근 7일 아침 도장</div>
-      <div class="stamp-grid" id="stampGrid"></div>
+    <a class="chat-link" href="prompt:아침 의식 앱에서 오늘 기상과 루틴 이야기를 나누고 싶어요.">💬 오늘 아침 기분 피클에게 말하기</a>
+  </section>
+
+  <!-- 7. 21일 챌린지 도장판 & 연속 달성 기록 -->
+  <section class="card challenge-card" id="challengeCard">
+    <div class="section-head">
+      <h2 class="section-title">🏆 21일 챌린지</h2>
+      <span class="section-tag" id="challengeRange">오늘 시작</span>
     </div>
 
-    <button type="button" class="share-btn" id="copyBtn">📋 오늘 아침 의식 인증 문구 복사하기</button>
-    <div class="save-hint" id="copyHint" style="text-align:center;"></div>
-    <div class="brand-foot">행복조각연구소 · soso happiness 모닝 케어</div>
+    <div class="stat-grid">
+      <div class="stat-tile">
+        <div class="stat-value" id="statStreak">0<small>일</small></div>
+        <div class="stat-label">현재 연속</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value" id="statBest">0<small>일</small></div>
+        <div class="stat-label">최장 연속</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-value" id="statFilled">0<small>/21</small></div>
+        <div class="stat-label">이번 챌린지</div>
+      </div>
+    </div>
+
+    <div class="challenge-progress">
+      <div class="progress-bar"><div class="progress-fill" id="challengeFill"></div></div>
+      <span class="progress-text" id="challengeText">0 / 21일</span>
+    </div>
+
+    <div class="challenge-grid" id="challengeGrid"></div>
+
+    <div class="milestone-row" id="milestoneRow">
+      <div class="milestone" id="ms7">🌱 7일</div>
+      <div class="milestone" id="ms14">🌿 14일</div>
+      <div class="milestone" id="ms21">🏆 21일</div>
+    </div>
+
+    <div class="complete-banner gold" id="challengeComplete">🏆 21일 완주! 매일 아침 나를 챙긴 21개의 조각이 모여, 한 달을 든든하게 만들었어요. 정말 대단하세요!</div>
+
+    <div class="challenge-foot">
+      <p class="challenge-note" id="challengeNote">아침 의식을 모두 마치면 그날의 도장이 찍혀요.</p>
+      <button type="button" class="secondary-btn" id="restartChallengeBtn">새 21일 챌린지 시작</button>
+    </div>
+
+    <div class="week-strip">
+      <p class="week-strip-title">🗓️ 최근 7일 아침 도장</p>
+      <div class="stamp-grid" id="stampGrid"></div>
+    </div>
   </section>
 
 </main>
@@ -503,20 +1377,42 @@
   const todayKey = `${yyyy}-${mm}-${dd}`;
   const weekdays = ['일', '월', '화', '수', '목', '금', '토'];
   document.getElementById('todayLabel').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 (${weekdays[now.getDay()]})`;
+  document.getElementById('affDateTag').textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 ${weekdays[now.getDay()]}요일`;
 
   const hour = now.getHours();
   const titleEl = document.getElementById('greetingTitle');
-  if (hour >= 5 && hour < 10) titleEl.textContent = '잘 잤어요? 오늘도 내가 곁에 있어요';
-  else if (hour >= 10 && hour < 14) titleEl.textContent = '조금 늦게 일어나도 괜찮아요, 잘 오셨어요';
-  else titleEl.textContent = '언제든 다시 시작하는 나의 아침 의식';
+  if (hour >= 5 && hour < 10) {
+    titleEl.textContent = '잘 잤어요? 오늘도 내가 곁에 있어요';
+  } else if (hour >= 10 && hour < 14) {
+    titleEl.textContent = '조금 늦게 일어나도 괜찮아요, 잘 오셨어요';
+  } else {
+    titleEl.textContent = '언제든 다시 시작하는 나의 아침 의식';
+  }
 
+  // ---------- 날짜 도우미 ----------
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function keyOf(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+  function parseKey(k) {
+    const parts = String(k).split('-').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2]);
+  }
+  function addDays(d, n) {
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() + n);
+    return x;
+  }
+  function diffDays(fromKey, toKey) {
+    return Math.round((parseKey(toKey) - parseKey(fromKey)) / 86400000);
+  }
+  function isDoneKey(k) { return localStorage.getItem(`ritual_done_${k}`) === '1'; }
+
+  // ---------- 아침 안부 ----------
   const moodMessages = {
     fresh: '와, 개운하게 눈 뜨셨군요! 이 좋은 기분 그대로 기상송 틀고 물 한 잔부터 마시러 가요 ☀️',
     sleepy: '아직 이불 속이 포근하죠. 괜찮아요, 억지로 벌떡 일어나지 말고 기상송 들으면서 손발부터 꼼질꼼질 움직여 봐요.',
-    heavy: '아침에 괜히 적적할 때가 있죠. 혼자 계셔도 오늘 하루가 든든하도록 따뜻한 물 한 잔과 좋은 노래부터 같이해요.',
+    heavy: '아침에 괜히 적적할 때가 있죠. 혼자 계셔도 오늘 하루 내내 제가 곁에서 말벗이 되어 드릴게요. 따뜻한 물 한 잔 꼭 마셔요.',
     stiff: '밤새 몸이 굳었을 수 있어요. 심호흡 1분 버튼 누르고 어깨를 천천히 뒤로 세 번만 돌려 봐요. 훨씬 가벼워질 거예요!'
   };
-  const moodLabels = { fresh: '😊 상쾌해요', sleepy: '😴 아직 졸려요', heavy: '☁️ 조금 쓸쓸해요', stiff: '🧣 몸이 찌뿌둥해요' };
   const moodStorageKey = `ritual_mood_${todayKey}`;
   const moodBtns = document.querySelectorAll('.mood-btn');
   const careReply = document.getElementById('careReply');
@@ -529,23 +1425,52 @@
       if (save) localStorage.setItem(moodStorageKey, mood);
     }
   }
-  moodBtns.forEach(btn => btn.addEventListener('click', () => applyMood(btn.dataset.mood, true)));
+  moodBtns.forEach(btn => {
+    btn.addEventListener('click', () => applyMood(btn.dataset.mood, true));
+  });
   const savedMood = localStorage.getItem(moodStorageKey);
   if (savedMood) applyMood(savedMood, false);
 
+  // ---------- 기상송 ----------
   const songs = {
     sunrise: {
       src: 'wakeup-song.mp3',
       title: '창틈의 햇살 (굿모닝 기상송)',
       desc: '조용한 방 안을 따뜻하게 채워주는 아침 노래',
-      durText: '1:41', durTag: '1분 41초', durSec: 101,
-      lyrics: `창틈으로 스며드는 작은 햇살에\n아직은 무거운 두 눈을 살짝 떠봐요\n어제의 걱정은 이불 속에 두고\n오늘이라는 새 아침을 맞이해요\n\n설레는 바람이 날 부르는 것 같아\n가벼운 발걸음으로 나아가볼까\n\n굿모닝, 천천히 일어나도 괜찮아\n기지개 한 번 크게 펴고 숨을 쉬어요\n오늘 하루도 분명 좋은 일이 생길 거야\n작은 미소로 시작하는 나의 아침\n\n커피 향 가득한 방안에 퍼지면\n기분 좋은 음악이 흘러나와요\n창문 너머 세상은 눈부시게 빛나고\n나를 향해 손짓하며 웃고 있네요\n\n굿모닝, 천천히 일어나도 괜찮아\n기지개 한 번 크게 펴고 숨을 쉬어요\n오늘 하루도 분명 좋은 일이 생길 거야\n작은 미소로 시작하는 나의 아침\n좋은 아침이에요... 오늘도 힘내요.`
+      durText: '1:41',
+      durTag: '1분 41초',
+      durSec: 101,
+      lyrics: `창틈으로 스며드는 작은 햇살에
+아직은 무거운 두 눈을 살짝 떠봐요
+어제의 걱정은 이불 속에 두고
+오늘이라는 새 아침을 맞이해요
+
+설레는 바람이 날 부르는 것 같아
+가벼운 발걸음으로 나아가볼까
+
+굿모닝, 천천히 일어나도 괜찮아
+기지개 한 번 크게 펴고 숨을 쉬어요
+오늘 하루도 분명 좋은 일이 생길 거야
+작은 미소로 시작하는 나의 아침
+
+커피 향 가득한 방안에 퍼지면
+기분 좋은 음악이 흘러나와요
+창문 너머 세상은 눈부시게 빛나고
+나를 향해 손짓하며 웃고 있네요
+
+굿모닝, 천천히 일어나도 괜찮아
+기지개 한 번 크게 펴고 숨을 쉬어요
+오늘 하루도 분명 좋은 일이 생길 거야
+작은 미소로 시작하는 나의 아침
+좋은 아침이에요... 오늘도 힘내요.`
     },
     happy: {
       src: 'i-am-happy.mp3',
       title: 'I am happy (나는 행복합니다)',
       desc: 'soso happiness · 들으면 미소가 번지는 기상송',
-      durText: '3:13', durTag: '3분 13초', durSec: 193,
+      durText: '3:13',
+      durTag: '3분 13초',
+      durSec: 193,
       lyrics: `soso happiness — 〈I am happy (나는 행복합니다)〉\n\n아침에 눈을 뜨고 가사를 흥얼거리며\n"나는 행복합니다"를 마음속으로 함께 따라 불러 보세요.`
     }
   };
@@ -594,76 +1519,229 @@
     }
   }
 
-  songTabs.forEach(tab => tab.addEventListener('click', () => {
-    if (tab.dataset.song !== currentSongKey) loadSong(tab.dataset.song, true, true);
-  }));
+  songTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      if (tab.dataset.song === currentSongKey) return;
+      loadSong(tab.dataset.song, true, true);
+    });
+  });
+
   loadSong(currentSongKey, false, false);
 
   playBtn.addEventListener('click', () => {
-    if (audio.paused) { audio.play().catch(() => {}); playBtn.textContent = '⏸'; }
-    else { audio.pause(); playBtn.textContent = '▶'; }
+    if (audio.paused) {
+      audio.play().catch(() => {});
+      playBtn.textContent = '⏸';
+    } else {
+      audio.pause();
+      playBtn.textContent = '▶';
+    }
   });
+
   audio.addEventListener('timeupdate', () => {
     const dur = audio.duration || songs[currentSongKey].durSec;
     seekSlider.value = Math.round((audio.currentTime / dur) * 100);
     timeLabel.textContent = `${fmtTime(audio.currentTime)} / ${fmtTime(dur)}`;
   });
-  audio.addEventListener('ended', () => { if (!audio.loop) playBtn.textContent = '▶'; });
+
+  audio.addEventListener('ended', () => {
+    if (!audio.loop) playBtn.textContent = '▶';
+  });
+
   seekSlider.addEventListener('input', () => {
     const dur = audio.duration || songs[currentSongKey].durSec;
     audio.currentTime = (seekSlider.value / 100) * dur;
   });
+
   loopBtn.addEventListener('click', () => {
     audio.loop = !audio.loop;
     loopBtn.classList.toggle('active', audio.loop);
     loopBtn.textContent = audio.loop ? '🔁 한 곡 반복 켜짐' : '🔁 한 곡 반복 끔';
   });
+
   lyricsBtn.addEventListener('click', () => {
     const open = lyricsBox.classList.toggle('show');
     lyricsBtn.classList.toggle('active', open);
     lyricsBtn.textContent = open ? '📜 가사 접기' : '📜 가사 보기';
   });
 
+  // ---------- 1분 심호흡 (무음 타이머 + 음성 가이드) ----------
   const breathBtn = document.getElementById('breathBtn');
+  const breathVoiceBtn = document.getElementById('breathVoiceBtn');
   const breathCircle = document.getElementById('breathCircle');
   const breathPhase = document.getElementById('breathPhase');
   const breathTimer = document.getElementById('breathTimer');
+  const breathAudio = document.getElementById('breathAudio');
+
+  const BREATH_INTRO = 15.5;   // 음성 가이드 인트로 길이(초)
+  const BREATH_TOTAL = 60;     // 실제 호흡 구간(6회 × 10초)
+  const CYCLE = 10;            // 들숨 4초 + 날숨 6초
   let breathInterval = null;
+  let voiceTick = null;
   let breathSec = 60;
+
+  function resetBreathUI() {
+    breathCircle.className = 'breath-circle';
+    breathCircle.style.transitionDuration = '0.8s';
+    breathCircle.textContent = '준비';
+    breathPhase.textContent = '1분 심호흡으로 잠 깨우기';
+    breathTimer.textContent = '버튼을 누르면 4초 들숨 · 6초 날숨을 안내해요';
+    breathSec = 60;
+  }
+
+  function stopSilentBreath(keepLabel) {
+    if (breathInterval) {
+      clearInterval(breathInterval);
+      breathInterval = null;
+    }
+    if (!keepLabel) breathBtn.textContent = '▶ 1분 심호흡 시작';
+  }
+
+  function stopVoiceGuide() {
+    if (voiceTick) {
+      clearInterval(voiceTick);
+      voiceTick = null;
+    }
+    breathAudio.pause();
+    breathVoiceBtn.textContent = '🔊 음성 가이드와 함께';
+    breathVoiceBtn.classList.remove('active');
+  }
 
   breathBtn.addEventListener('click', () => {
     if (breathInterval) {
-      clearInterval(breathInterval); breathInterval = null;
-      breathBtn.textContent = '시작';
-      breathCircle.className = 'breath-circle'; breathCircle.textContent = '준비';
-      breathPhase.textContent = '1분 심호흡으로 잠 깨우기';
-      breathTimer.textContent = '버튼을 누르면 4초 들숨 · 6초 날숨을 안내해요';
-      breathSec = 60; return;
+      stopSilentBreath(false);
+      resetBreathUI();
+      return;
     }
-    breathSec = 60; breathBtn.textContent = '멈춤';
+    stopVoiceGuide();
+    breathSec = 60;
+    breathBtn.textContent = '⏸ 멈춤';
     const tick = () => {
       if (breathSec <= 0) {
-        clearInterval(breathInterval); breathInterval = null;
-        breathBtn.textContent = '다시하기';
-        breathCircle.className = 'breath-circle'; breathCircle.textContent = '완료';
+        stopSilentBreath(false);
+        breathBtn.textContent = '↻ 다시하기';
+        breathCircle.className = 'breath-circle';
+        breathCircle.textContent = '완료';
         breathPhase.textContent = '1분 호흡 완료! 몸이 한결 가벼워졌어요';
         breathTimer.textContent = '아래 첫 번째 의식도 체크해 보세요';
         return;
       }
-      const cyclePos = (60 - breathSec) % 10;
+      const cyclePos = (60 - breathSec) % CYCLE;
       if (cyclePos < 4) {
-        breathCircle.className = 'breath-circle inhale'; breathCircle.textContent = '들숨';
+        breathCircle.className = 'breath-circle inhale';
+        breathCircle.style.transitionDuration = '4s';
+        breathCircle.textContent = '들숨';
         breathPhase.textContent = '코로 천천히 들이마셔요 (4초)';
       } else {
-        breathCircle.className = 'breath-circle exhale'; breathCircle.textContent = '날숨';
+        breathCircle.className = 'breath-circle exhale';
+        breathCircle.style.transitionDuration = '6s';
+        breathCircle.textContent = '날숨';
         breathPhase.textContent = '입으로 길게 내쉬어요 (6초)';
       }
       breathTimer.textContent = `남은 시간 ${breathSec}초`;
       breathSec -= 1;
     };
-    tick(); breathInterval = setInterval(tick, 1000);
+    tick();
+    breathInterval = setInterval(tick, 1000);
   });
 
+  breathVoiceBtn.addEventListener('click', () => {
+    if (voiceTick || !breathAudio.paused) {
+      stopVoiceGuide();
+      resetBreathUI();
+      return;
+    }
+    stopSilentBreath(false);
+    resetBreathUI();
+    breathBtn.textContent = '▶ 1분 심호흡 시작';
+    breathAudio.currentTime = 0;
+    const playPromise = breathAudio.play();
+    breathVoiceBtn.textContent = '⏸ 음성 멈춤';
+    breathVoiceBtn.classList.add('active');
+
+    if (playPromise && playPromise.catch) {
+      playPromise.catch(() => {
+        stopVoiceGuide();
+        breathPhase.textContent = '음성 가이드를 재생하지 못했어요';
+        breathTimer.textContent = '기상송을 한 번 재생한 뒤 다시 눌러 주세요';
+      });
+    }
+
+    voiceTick = setInterval(() => {
+      const t = breathAudio.currentTime;
+      if (t < BREATH_INTRO) {
+        breathCircle.className = 'breath-circle';
+        breathCircle.style.transitionDuration = '0.8s';
+        breathCircle.textContent = '준비';
+        breathPhase.textContent = '곧 시작해요, 어깨에 힘을 빼 주세요';
+        breathTimer.textContent = `${Math.ceil(BREATH_INTRO - t)}초 뒤 시작`;
+        return;
+      }
+      const elapsed = t - BREATH_INTRO;
+      if (elapsed < BREATH_TOTAL) {
+        const pos = elapsed % CYCLE;
+        const round = Math.floor(elapsed / CYCLE) + 1;
+        const remain = Math.ceil(BREATH_TOTAL - elapsed);
+        if (pos < 4) {
+          breathCircle.className = 'breath-circle inhale';
+          breathCircle.style.transitionDuration = '4s';
+          breathCircle.textContent = '들숨';
+          breathPhase.textContent = `코로 천천히 들이마셔요 (${Math.max(1, Math.ceil(4 - pos))}초)`;
+        } else {
+          breathCircle.className = 'breath-circle exhale';
+          breathCircle.style.transitionDuration = '6s';
+          breathCircle.textContent = '날숨';
+          breathPhase.textContent = `입으로 길게 내쉬어요 (${Math.max(1, Math.ceil(10 - pos))}초)`;
+        }
+        breathTimer.textContent = `${round}번째 숨 · 남은 ${remain}초`;
+        return;
+      }
+      breathCircle.className = 'breath-circle';
+      breathCircle.style.transitionDuration = '0.8s';
+      breathCircle.textContent = '완료';
+      breathPhase.textContent = '1분 호흡 완료! 몸이 한결 가벼워졌어요';
+      breathTimer.textContent = '목소리가 마무리 인사를 전하고 있어요';
+    }, 250);
+  });
+
+  breathAudio.addEventListener('ended', () => {
+    stopVoiceGuide();
+    breathCircle.className = 'breath-circle';
+    breathCircle.style.transitionDuration = '0.8s';
+    breathCircle.textContent = '완료';
+    breathPhase.textContent = '1분 호흡 완료! 몸이 한결 가벼워졌어요';
+    breathTimer.textContent = '아래 첫 번째 의식도 체크해 보세요';
+  });
+
+  // ---------- 아침 의식 음성 안내 ----------
+  const ritualAudio = document.getElementById('ritualAudio');
+  const ritualVoiceBtn = document.getElementById('ritualVoiceBtn');
+  const ritualVoiceDesc = document.getElementById('ritualVoiceDesc');
+  const RITUAL_DESC = '1분 10초 · 다정한 목소리로 네 가지 의식을 하나씩 안내해요';
+
+  ritualVoiceBtn.addEventListener('click', () => {
+    if (ritualAudio.paused) {
+      ritualAudio.play().then(() => {
+        ritualVoiceBtn.textContent = '멈춤';
+        ritualVoiceBtn.classList.add('active');
+        ritualVoiceDesc.textContent = '듣고 계세요. 하나씩 천천히 따라 해 보세요.';
+      }).catch(() => {
+        ritualVoiceDesc.textContent = '음성을 재생하지 못했어요. 기상송을 한 번 재생한 뒤 다시 눌러 주세요.';
+      });
+    } else {
+      ritualAudio.pause();
+      ritualVoiceBtn.textContent = '이어 듣기';
+      ritualVoiceBtn.classList.remove('active');
+      ritualVoiceDesc.textContent = RITUAL_DESC;
+    }
+  });
+  ritualAudio.addEventListener('ended', () => {
+    ritualVoiceBtn.textContent = '다시 듣기';
+    ritualVoiceBtn.classList.remove('active');
+    ritualVoiceDesc.textContent = RITUAL_DESC;
+  });
+
+  // ---------- 아침 의식 목록 ----------
   const defaultItems = [
     { id: 'stretch', name: '침대 위 기지개 & 심호흡', tip: '이불 안에서 팔다리를 쭉 뻗고 크게 숨을 쉬어요', praise: '잘했어요! 잠든 몸이 기분 좋게 깨어났어요.' },
     { id: 'water', name: '따뜻한 물 한 잔 & 창문 열기', tip: '미지근한 물로 속을 깨우고 신선한 공기를 들이마셔요', praise: '공기도 마음도 맑아졌어요. 아주 잘하셨어요!' },
@@ -673,63 +1751,96 @@
 
   const customKey = 'ritual_custom_items';
   function loadCustomItems() {
-    try { const raw = localStorage.getItem(customKey); return raw ? JSON.parse(raw) : []; }
-    catch (e) { return []; }
+    try {
+      const raw = localStorage.getItem(customKey);
+      return raw ? JSON.parse(raw) : [];
+    } catch (e) {
+      return [];
+    }
   }
-  function getAllItems() { return defaultItems.concat(loadCustomItems()); }
-  function stepStorageKey(id) { return `ritual_step_${todayKey}_${id}`; }
 
   const ritualList = document.getElementById('ritualList');
   const progressFill = document.getElementById('progressFill');
   const progressText = document.getElementById('progressText');
   const completeBanner = document.getElementById('completeBanner');
 
+  function getAllItems() {
+    return defaultItems.concat(loadCustomItems());
+  }
+
+  function stepStorageKey(id) {
+    return `ritual_step_${todayKey}_${id}`;
+  }
+
   function renderRituals() {
     const items = getAllItems();
     ritualList.innerHTML = '';
     let doneCount = 0;
+
     items.forEach(item => {
       const isDone = localStorage.getItem(stepStorageKey(item.id)) === '1';
       if (isDone) doneCount += 1;
+
       const wrap = document.createElement('div');
       wrap.className = 'ritual-item' + (isDone ? ' done' : '');
+
       const row = document.createElement('div');
       row.className = 'ritual-row';
+
       const circle = document.createElement('div');
-      circle.className = 'check-circle'; circle.textContent = isDone ? '✓' : '';
+      circle.className = 'check-circle';
+      circle.textContent = isDone ? '✓' : '';
+
       const body = document.createElement('div');
       body.className = 'ritual-body';
       body.innerHTML = `<p class="ritual-name"></p><p class="ritual-tip"></p><div class="ritual-praise"></div>`;
       body.querySelector('.ritual-name').textContent = item.name;
       body.querySelector('.ritual-tip').textContent = item.tip || '나만을 위한 소중한 아침 루틴이에요';
       body.querySelector('.ritual-praise').textContent = item.praise || '오늘도 나와의 약속을 지켰어요!';
-      row.appendChild(circle); row.appendChild(body);
+
+      row.appendChild(circle);
+      row.appendChild(body);
+
       if (item.custom) {
         const del = document.createElement('button');
-        del.type = 'button'; del.className = 'del-btn'; del.textContent = '✕';
+        del.type = 'button';
+        del.className = 'del-btn';
+        del.textContent = '✕';
+        del.setAttribute('aria-label', '삭제');
         del.addEventListener('click', (e) => {
           e.stopPropagation();
-          localStorage.setItem(customKey, JSON.stringify(loadCustomItems().filter(c => c.id !== item.id)));
+          const next = loadCustomItems().filter(c => c.id !== item.id);
+          localStorage.setItem(customKey, JSON.stringify(next));
           localStorage.removeItem(stepStorageKey(item.id));
           renderRituals();
         });
         row.appendChild(del);
       }
+
       row.addEventListener('click', () => {
         const nextVal = localStorage.getItem(stepStorageKey(item.id)) === '1' ? '0' : '1';
         localStorage.setItem(stepStorageKey(item.id), nextVal);
         renderRituals();
       });
-      wrap.appendChild(row); ritualList.appendChild(wrap);
+
+      wrap.appendChild(row);
+      ritualList.appendChild(wrap);
     });
+
     const total = items.length || 1;
-    progressFill.style.width = `${Math.round((doneCount / total) * 100)}%`;
+    const pct = Math.round((doneCount / total) * 100);
+    progressFill.style.width = `${pct}%`;
     progressText.textContent = `${doneCount} / ${total}`;
+
     const allDone = doneCount === total && total > 0;
     completeBanner.classList.toggle('show', allDone);
-    if (allDone) localStorage.setItem(`ritual_done_${todayKey}`, '1');
-    else localStorage.removeItem(`ritual_done_${todayKey}`);
-    renderStamps();
+    if (allDone) {
+      localStorage.setItem(`ritual_done_${todayKey}`, '1');
+    } else if (localStorage.getItem(`ritual_done_${todayKey}`) === '1') {
+      localStorage.removeItem(`ritual_done_${todayKey}`);
+    }
+    renderChallenge();
+    renderWeekStrip();
   }
 
   document.getElementById('addCustomBtn').addEventListener('click', () => {
@@ -737,11 +1848,19 @@
     const text = input.value.trim();
     if (!text) return;
     const custom = loadCustomItems();
-    custom.push({ id: 'c_' + Date.now(), name: text, tip: '내가 직접 추가한 아침 의식', praise: '직접 정한 아침 의식도 멋지게 해냈어요!', custom: true });
+    custom.push({
+      id: 'c_' + Date.now(),
+      name: text,
+      tip: '내가 직접 추가한 아침 의식',
+      praise: '직접 정한 아침 의식도 멋지게 해냈어요!',
+      custom: true
+    });
     localStorage.setItem(customKey, JSON.stringify(custom));
-    input.value = ''; renderRituals();
+    input.value = '';
+    renderRituals();
   });
 
+  // ---------- 오늘의 긍정확언 ----------
   const affirmations = [
     { label: '☀️ 오늘의 안부', text: '오늘도 눈을 뜬 나에게 고마워요. 나는 혼자가 아니라 내가 나를 살뜰히 돌보는 하루를 시작해요.' },
     { label: '🌿 내 속도대로', text: '서두르지 않아도 괜찮아요. 오늘 내 속도로 걸어도 충분히 멋지고 값진 하루예요.' },
@@ -754,10 +1873,13 @@
   const quoteIndexKey = `ritual_quote_${todayKey}`;
   const storedQ = localStorage.getItem(quoteIndexKey);
   let qIdx = storedQ !== null ? Number(storedQ) : (now.getDate() % affirmations.length);
-  if (!isFinite(qIdx) || qIdx < 0 || qIdx >= affirmations.length) qIdx = 0;
+  if (!isFinite(qIdx) || qIdx < 0 || qIdx >= affirmations.length) {
+    qIdx = 0;
+  }
 
   const quoteTextEl = document.getElementById('quoteText');
   const chipsContainer = document.getElementById('affirmationChips');
+
   function renderAffirmations() {
     chipsContainer.innerHTML = '';
     affirmations.forEach((item, idx) => {
@@ -765,80 +1887,464 @@
       btn.type = 'button';
       btn.className = 'aff-chip' + (idx === qIdx ? ' active' : '');
       btn.textContent = item.label;
-      btn.addEventListener('click', () => { qIdx = idx; localStorage.setItem(quoteIndexKey, String(idx)); renderAffirmations(); });
+      btn.addEventListener('click', () => {
+        qIdx = idx;
+        localStorage.setItem(quoteIndexKey, String(idx));
+        renderAffirmations();
+      });
       chipsContainer.appendChild(btn);
     });
     quoteTextEl.textContent = affirmations[qIdx].text;
+    drawShareCard();
   }
-  renderAffirmations();
 
+  // ---------- 긍정확언 이미지 카드 ----------
+  const cardCanvas = document.getElementById('cardCanvas');
+  const saveCardBtn = document.getElementById('saveCardBtn');
+  const cardThemeBtn = document.getElementById('cardThemeBtn');
+  const cardHint = document.getElementById('cardHint');
+  const CARD_W = 1080;
+  const CARD_H = 1350;
+  const SERIF_FONT = "'Hahmlet', 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif";
+  const SANS_FONT = "-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif";
+
+  const cardThemes = [
+    {
+      bg: ['#FCF7EE', '#F2E4CE'],
+      glow: 'rgba(229, 144, 45, 0.22)',
+      frame: 'rgba(150, 110, 70, 0.22)',
+      text: '#2C241E',
+      sub: '#7A6A5B',
+      accent: '#C4602F',
+      sun: '#E5902D'
+    },
+    {
+      bg: ['#F0A24C', '#C95F3C'],
+      glow: 'rgba(255, 236, 200, 0.35)',
+      frame: 'rgba(255, 248, 236, 0.38)',
+      text: '#FFF8EC',
+      sub: 'rgba(255, 248, 236, 0.82)',
+      accent: '#FFE7C9',
+      sun: '#FFF0D6'
+    }
+  ];
+  let cardThemeIdx = 0;
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function drawSunMark(ctx, cx, cy, r, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+    for (let i = 0; i < 8; i++) {
+      const a = (Math.PI / 4) * i;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * (r + 8), cy + Math.sin(a) * (r + 8));
+      ctx.lineTo(cx + Math.cos(a) * (r + 22), cy + Math.sin(a) * (r + 22));
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function wrapText(ctx, text, maxWidth) {
+    const words = String(text).split(' ');
+    const lines = [];
+    let line = '';
+    words.forEach(word => {
+      if (!word) return;
+      const test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width <= maxWidth) {
+        line = test;
+        return;
+      }
+      if (line) lines.push(line);
+      if (ctx.measureText(word).width > maxWidth) {
+        let cur = '';
+        for (const ch of word) {
+          if (cur && ctx.measureText(cur + ch).width > maxWidth) {
+            lines.push(cur);
+            cur = ch;
+          } else {
+            cur += ch;
+          }
+        }
+        line = cur;
+      } else {
+        line = word;
+      }
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function cardFooterLine() {
+    const streak = currentStreak();
+    const filled = challengeState().filled;
+    if (filled >= CH_DAYS) return '🏆 21일 챌린지 완주 · 연속 ' + streak + '일째';
+    return '🏆 21일 챌린지 ' + filled + '일째 · 연속 ' + streak + '일';
+  }
+
+  function drawShareCard() {
+    if (!cardCanvas || !cardCanvas.getContext) return;
+    const ctx = cardCanvas.getContext('2d');
+    const t = cardThemes[cardThemeIdx];
+    const W = CARD_W;
+    const H = CARD_H;
+
+    ctx.clearRect(0, 0, W, H);
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, t.bg[0]);
+    bg.addColorStop(1, t.bg[1]);
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(W * 0.82, H * 0.1, 10, W * 0.82, H * 0.1, 620);
+    glow.addColorStop(0, t.glow);
+    glow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = t.frame;
+    ctx.lineWidth = 3;
+    roundRect(ctx, 54, 54, W - 108, H - 108, 44);
+    ctx.stroke();
+
+    ctx.textBaseline = 'alphabetic';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = t.accent;
+    ctx.font = `700 40px ${SANS_FONT}`;
+    ctx.fillText('아침 한 조각', 112, 158);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = t.sub;
+    ctx.font = `500 28px ${SANS_FONT}`;
+    ctx.fillText(`${now.getFullYear()}.${pad2(now.getMonth() + 1)}.${pad2(now.getDate())} (${weekdays[now.getDay()]})`, W - 112, 158);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = t.accent;
+    ctx.font = `700 30px ${SANS_FONT}`;
+    ctx.fillText('오늘의 긍정확언', W / 2, 330);
+
+    const maxWidth = W - 260;
+    let size = 66;
+    let lines = [];
+    while (size > 38) {
+      ctx.font = `700 ${size}px ${SERIF_FONT}`;
+      lines = wrapText(ctx, affirmations[qIdx].text, maxWidth);
+      if (lines.length * size * 1.55 <= 600) break;
+      size -= 4;
+    }
+    const lh = size * 1.58;
+    const blockH = lines.length * lh;
+    let y = 700 - blockH / 2 + size * 0.78;
+    ctx.fillStyle = t.text;
+    lines.forEach(l => {
+      ctx.fillText(l, W / 2, y);
+      y += lh;
+    });
+
+    drawSunMark(ctx, W / 2, 1030, 22, t.sun);
+
+    ctx.fillStyle = t.text;
+    ctx.font = `700 31px ${SANS_FONT}`;
+    ctx.fillText(cardFooterLine(), W / 2, 1132);
+
+    ctx.fillStyle = t.sub;
+    ctx.font = `500 26px ${SANS_FONT}`;
+    ctx.fillText('작은 습관이 만드는 행복한 하루', W / 2, 1184);
+
+    ctx.fillStyle = t.accent;
+    ctx.font = `700 24px ${SANS_FONT}`;
+    ctx.fillText('행복조각연구소', W / 2, 1236);
+  }
+
+  function cardFileName() {
+    return `아침한조각_긍정확언_${todayKey.replace(/-/g, '')}.png`;
+  }
+
+  function makeCardImage() {
+    drawShareCard();
+    return cardCanvas.toDataURL('image/png');
+  }
+
+  saveCardBtn.addEventListener('click', () => {
+    try {
+      const dataUrl = makeCardImage();
+      const link = document.createElement('a');
+      link.href = dataUrl;
+      link.setAttribute('download', cardFileName());
+      link.rel = 'noopener';
+      link.style.position = 'fixed';
+      link.style.left = '-9999px';
+      document.body.appendChild(link);
+      link.click();
+      setTimeout(() => { if (link.parentNode) link.parentNode.removeChild(link); }, 1500);
+      cardHint.textContent = '카드가 준비됐어요. 공유 창에서 저장하거나 인스타그램·카카오톡으로 보내 보세요.';
+    } catch (e) {
+      cardHint.textContent = '카드를 만들지 못했어요. 잠시 후 다시 눌러 주세요.';
+    }
+  });
+
+  cardThemeBtn.addEventListener('click', () => {
+    cardThemeIdx = (cardThemeIdx + 1) % cardThemes.length;
+    cardThemeBtn.textContent = cardThemeIdx === 0 ? '🎨 배경 바꾸기' : '🎨 크림 배경으로';
+    drawShareCard();
+  });
+
+  // ---------- 오늘 한 줄 ----------
   const noteKey = `ritual_note_${todayKey}`;
   const noteInput = document.getElementById('noteInput');
   const saveHint = document.getElementById('saveHint');
   const savedNote = localStorage.getItem(noteKey);
   if (savedNote !== null) noteInput.value = savedNote;
+
   let saveTimer = null;
   noteInput.addEventListener('input', () => {
     localStorage.setItem(noteKey, noteInput.value);
     saveHint.textContent = '마음 한 줄이 안전하게 저장됐어요 ✓';
-    clearTimeout(saveTimer); saveTimer = setTimeout(() => { saveHint.textContent = ''; }, 2000);
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { saveHint.textContent = ''; }, 2000);
   });
 
+  // ---------- 기상 약속 시간 ----------
   const alarmKey = 'ritual_alarm_time';
   const alarmInput = document.getElementById('alarmTime');
   const alarmNote = document.getElementById('alarmNote');
   const savedAlarm = localStorage.getItem(alarmKey);
-  if (savedAlarm) { alarmInput.value = savedAlarm; alarmNote.textContent = `내일 ${savedAlarm}에 여기서 기다리고 있을게요`; }
+  if (savedAlarm) {
+    alarmInput.value = savedAlarm;
+    alarmNote.textContent = `내일 ${savedAlarm}에 여기서 기다리고 있을게요`;
+  }
   alarmInput.addEventListener('change', () => {
     localStorage.setItem(alarmKey, alarmInput.value);
     alarmNote.textContent = `내일 ${alarmInput.value}에 여기서 기다리고 있을게요`;
   });
 
-  function renderStamps() {
+  // ---------- 21일 챌린지 & 연속 기록 ----------
+  const CH_DAYS = 21;
+  const chStartKey = 'ritual_challenge_start';
+  const chHistoryKey = 'ritual_challenge_history';
+
+  const statStreak = document.getElementById('statStreak');
+  const statBest = document.getElementById('statBest');
+  const statFilled = document.getElementById('statFilled');
+  const challengeFill = document.getElementById('challengeFill');
+  const challengeText = document.getElementById('challengeText');
+  const challengeGrid = document.getElementById('challengeGrid');
+  const challengeRange = document.getElementById('challengeRange');
+  const challengeNote = document.getElementById('challengeNote');
+  const challengeComplete = document.getElementById('challengeComplete');
+  const restartChallengeBtn = document.getElementById('restartChallengeBtn');
+  const heroChallengeBtn = document.getElementById('heroChallengeBtn');
+  const ms7 = document.getElementById('ms7');
+  const ms14 = document.getElementById('ms14');
+  const ms21 = document.getElementById('ms21');
+
+  function currentStreak() {
+    let len = 0;
+    let d = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (!isDoneKey(keyOf(d))) d = addDays(d, -1);
+    while (isDoneKey(keyOf(d)) && len < 3650) {
+      len += 1;
+      d = addDays(d, -1);
+    }
+    return len;
+  }
+
+  function longestStreak() {
+    const dates = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || k.indexOf('ritual_done_') !== 0) continue;
+      if (localStorage.getItem(k) !== '1') continue;
+      const dk = k.slice('ritual_done_'.length);
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dk)) dates.push(dk);
+    }
+    dates.sort();
+    let best = 0;
+    let run = 0;
+    let prev = null;
+    dates.forEach(dk => {
+      run = (prev && diffDays(prev, dk) === 1) ? run + 1 : 1;
+      if (run > best) best = run;
+      prev = dk;
+    });
+    return best;
+  }
+
+  function countFilled(startKey, span) {
+    let n = 0;
+    const startDate = parseKey(startKey);
+    for (let i = 0; i < span; i++) {
+      if (isDoneKey(keyOf(addDays(startDate, i)))) n += 1;
+    }
+    return n;
+  }
+
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(chHistoryKey);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveHistory(list) {
+    localStorage.setItem(chHistoryKey, JSON.stringify(list.slice(-24)));
+  }
+
+  function recordFinished(startKey, filled) {
+    const history = loadHistory();
+    if (history.some(item => item && item.start === startKey)) return;
+    history.push({ start: startKey, filled: filled, total: CH_DAYS, endedAt: todayKey });
+    saveHistory(history);
+  }
+
+  function newChallengeStart() {
+    const streak = currentStreak();
+    const back = Math.max(0, Math.min(streak - 1, CH_DAYS - 1));
+    const start = keyOf(addDays(now, -back));
+    localStorage.setItem(chStartKey, start);
+    return start;
+  }
+
+  function challengeState() {
+    let start = localStorage.getItem(chStartKey);
+    if (!start || !/^\d{4}-\d{2}-\d{2}$/.test(start)) {
+      start = newChallengeStart();
+    }
+    let span = diffDays(start, todayKey);
+    if (span >= CH_DAYS) {
+      recordFinished(start, countFilled(start, CH_DAYS));
+      start = newChallengeStart();
+      span = diffDays(start, todayKey);
+    }
+    const filled = countFilled(start, CH_DAYS);
+    return {
+      start: start,
+      span: span,
+      dayIndex: span + 1,
+      filled: filled,
+      complete: filled >= CH_DAYS
+    };
+  }
+
+  function renderChallenge() {
+    const st = challengeState();
+    const streak = currentStreak();
+    const best = longestStreak();
+
+    statStreak.innerHTML = `${streak}<small>일</small>`;
+    statBest.innerHTML = `${best}<small>일</small>`;
+    statFilled.innerHTML = `${st.filled}<small>/21</small>`;
+
+    challengeFill.style.width = `${Math.round((st.filled / CH_DAYS) * 100)}%`;
+    challengeText.textContent = `${st.filled} / 21일`;
+
+    const startDate = parseKey(st.start);
+    challengeRange.textContent = `${startDate.getMonth() + 1}.${startDate.getDate()} ~ ${addDays(startDate, CH_DAYS - 1).getMonth() + 1}.${addDays(startDate, CH_DAYS - 1).getDate()}`;
+
+    challengeGrid.innerHTML = '';
+    for (let i = 0; i < CH_DAYS; i++) {
+      const d = addDays(startDate, i);
+      const k = keyOf(d);
+      const stamped = isDoneKey(k);
+      const isToday = k === todayKey;
+      const isFuture = k > todayKey;
+      const cell = document.createElement('div');
+      cell.className = 'ch-cell' + (stamped ? ' stamped' : '') + (isToday ? ' today' : '') + (isFuture ? ' future' : '');
+      cell.title = `${i + 1}일차 · ${d.getMonth() + 1}월 ${d.getDate()}일`;
+      cell.innerHTML = `<span class="ch-dayno">${i + 1}</span><span class="ch-mark">${stamped ? '☀️' : '·'}</span><span class="ch-date">${d.getMonth() + 1}/${d.getDate()}</span>`;
+      challengeGrid.appendChild(cell);
+    }
+
+    ms7.classList.toggle('on', st.filled >= 7);
+    ms14.classList.toggle('on', st.filled >= 14);
+    ms21.classList.toggle('on', st.filled >= 21);
+
+    const history = loadHistory();
+    const completed = history.filter(item => item && item.filled >= CH_DAYS).length;
+    if (st.complete) {
+      challengeComplete.classList.add('show', 'pop');
+      challengeNote.textContent = `21일을 모두 채우셨어요! 완주 기록 ${completed}회.`;
+    } else {
+      challengeComplete.classList.remove('show', 'pop');
+      if (st.dayIndex === 1) {
+        challengeNote.textContent = '오늘부터 21일, 아침 의식을 모두 마치면 그날의 도장이 찍혀요.';
+      } else {
+        challengeNote.textContent = `${st.dayIndex}일차예요. 남은 ${CH_DAYS - st.filled}개의 도장을 모아 봐요.`;
+      }
+      if (history.length) {
+        const last = history[history.length - 1];
+        if (last && last.start !== st.start) {
+          challengeNote.textContent += ` (지난 챌린지 ${last.filled}/${CH_DAYS}일)`;
+        }
+      }
+    }
+
+    heroChallengeBtn.textContent = st.complete
+      ? '🏆 21일 완주 · 연속 ' + streak + '일째'
+      : `🏆 21일 챌린지 · ${st.dayIndex}일째 (${st.filled}/21)`;
+
+    document.getElementById('streakBadge').textContent = `☀️ 연속 ${streak}일째`;
+    return st;
+  }
+
+  restartChallengeBtn.addEventListener('click', () => {
+    const current = localStorage.getItem(chStartKey);
+    if (current) {
+      recordFinished(current, countFilled(current, CH_DAYS));
+    }
+    challengeComplete.classList.remove('show', 'pop');
+    newChallengeStart();
+    renderChallenge();
+    renderWeekStrip();
+    drawShareCard();
+  });
+
+  heroChallengeBtn.addEventListener('click', () => {
+    const card = document.getElementById('challengeCard');
+    if (card && card.scrollIntoView) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  function renderWeekStrip() {
     const grid = document.getElementById('stampGrid');
+    if (!grid) return;
     grid.innerHTML = '';
-    let streak = 0, countingStreak = true;
     for (let i = 6; i >= 0; i--) {
-      const d = new Date(now); d.setDate(now.getDate() - i);
-      const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
-      const stamped = localStorage.getItem(`ritual_done_${y}-${m}-${day}`) === '1';
+      const d = addDays(now, -i);
+      const stamped = isDoneKey(keyOf(d));
       const cell = document.createElement('div');
       cell.className = 'stamp-cell' + (i === 0 ? ' today' : '') + (stamped ? ' stamped' : '');
       cell.innerHTML = `<div class="stamp-day">${d.getMonth() + 1}/${d.getDate()}</div><div class="stamp-mark">${stamped ? '☀️' : '·'}</div>`;
       grid.appendChild(cell);
     }
-    for (let i = 0; i < 60; i++) {
-      const d = new Date(now); d.setDate(now.getDate() - i);
-      const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
-      const stamped = localStorage.getItem(`ritual_done_${y}-${m}-${day}`) === '1';
-      if (stamped) { if (countingStreak) streak += 1; }
-      else { if (i === 0) continue; countingStreak = false; break; }
-    }
-    document.getElementById('streakBadge').textContent = `☀️ 연속 ${streak}일째`;
   }
 
-  document.getElementById('copyBtn').addEventListener('click', () => {
-    const mood = localStorage.getItem(moodStorageKey);
-    const moodText = mood ? moodLabels[mood] : '☀️ 시작 전';
-    const songTitle = songs[currentSongKey].title;
-    const affText = affirmations[qIdx].text;
-    const myNote = noteInput.value.trim();
-    const msg = [
-      `☀️ ${now.getMonth() + 1}월 ${now.getDate()}일 아침 의식 인증!`,
-      `• 오늘 기분: ${moodText}`,
-      `• 모닝 기상송: ${songTitle}`,
-      `• 오늘의 긍정확언: "${affText}"`,
-      myNote ? `• 나의 한 줄: ${myNote}` : '',
-      `— 아침 한 조각 · 행복조각연구소`
-    ].filter(Boolean).join('\n');
-
-    navigator.clipboard.writeText(msg).then(() => {
-      document.getElementById('copyHint').textContent = '인증 문구가 복사됐어요! 카톡이나 오픈채팅방에 붙여넣기 하세요 ✓';
-    }).catch(() => {
-      document.getElementById('copyHint').textContent = '복사가 지원되지 않는 브라우저예요. 위 내용을 직접 선택해 복사해 주세요.';
-    });
-  });
-
+  renderAffirmations();
+  if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+    document.fonts.ready.then(() => drawShareCard());
+  }
   renderRituals();
 })();
 </script>
