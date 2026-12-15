@@ -1138,7 +1138,17 @@
   .copy-fallback {
     display: none;
     margin-top: 8px;
-    min-height: 120px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px dashed var(--border);
+    background: var(--surface-soft);
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-line;
+    color: var(--text);
+    user-select: text;
+    -webkit-user-select: text;
+    text-align: left;
   }
 
   .copy-fallback.show {
@@ -1374,7 +1384,7 @@
 
     <button type="button" class="share-btn" id="copyBtn">📋 오늘 아침 의식 인증 문구 복사하기</button>
     <div class="save-hint" id="copyHint" style="text-align:center;"></div>
-    <textarea class="note-area copy-fallback" id="copyFallback" readonly aria-label="복사할 인증 문구"></textarea>
+    <div class="copy-fallback" id="copyFallback" aria-label="복사할 인증 문구"></div>
   </section>
 
   <!-- 7. 21일 챌린지 도장판 & 연속 달성 기록 -->
@@ -2225,20 +2235,28 @@
 
   copyBtn.addEventListener('click', () => {
     const msg = certificationText();
+    copyFallback.textContent = msg;
+    copyFallback.classList.add('show');
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(copyFallback);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    } catch (e) {}
     const onDone = () => {
-      copyFallback.classList.remove('show');
       copyHint.textContent = '인증 문구가 복사됐어요! 카톡이나 오픈채팅방에 붙여넣기 하세요 ✓';
     };
     const onFallback = () => {
-      copyFallback.value = msg;
-      copyFallback.classList.add('show');
-      copyHint.textContent = '자동 복사가 안 되는 화면이에요. 아래 내용을 길게 눌러 복사해 주세요.';
-      copyFallback.focus();
-      copyFallback.select();
+      copyHint.textContent = '아래 내용을 길게 누르면 복사할 수 있어요. 카톡이나 오픈채팅방에 붙여넣기 하세요.';
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(msg).then(onDone).catch(onFallback);
-    } else {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(onDone).catch(onFallback);
+      } else {
+        onFallback();
+      }
+    } catch (e) {
       onFallback();
     }
   });
