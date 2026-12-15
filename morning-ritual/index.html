@@ -2352,10 +2352,14 @@
     saveHistory(history);
   }
 
-  function newChallengeStart() {
-    const streak = currentStreak();
-    const back = Math.max(0, Math.min(streak - 1, CH_DAYS - 1));
-    const start = keyOf(addDays(now, -back));
+  function newChallengeStart(backfill) {
+    let start = keyOf(now);
+    if (backfill) {
+      // 기존 기록이 있는 사용자: 지금 연속 일수를 도장판에 이어 받되, 바로 완주되지 않도록 여유를 둔다
+      const streak = currentStreak();
+      const back = Math.max(0, Math.min(streak - 1, CH_DAYS - 2));
+      start = keyOf(addDays(now, -back));
+    }
     localStorage.setItem(chStartKey, start);
     return start;
   }
@@ -2363,12 +2367,12 @@
   function challengeState() {
     let start = localStorage.getItem(chStartKey);
     if (!start || !/^\d{4}-\d{2}-\d{2}$/.test(start)) {
-      start = newChallengeStart();
+      start = newChallengeStart(true);
     }
     let span = diffDays(start, todayKey);
     if (span >= CH_DAYS) {
       recordFinished(start, countFilled(start, CH_DAYS));
-      start = newChallengeStart();
+      start = newChallengeStart(false);
       span = diffDays(start, todayKey);
     }
     const filled = countFilled(start, CH_DAYS);
@@ -2448,7 +2452,7 @@
       recordFinished(current, countFilled(current, CH_DAYS));
     }
     challengeComplete.classList.remove('show', 'pop');
-    newChallengeStart();
+    newChallengeStart(false);
     renderChallenge();
     renderWeekStrip();
     drawShareCard();
